@@ -1,7 +1,7 @@
 {
   "name": "node-ewf",
   "version": "0.1.0",
-  "description": "Node.js bindings for libewf with pyewf-compatible APIs.",
+  "description": "Node.js bindings for the upstream libyal/libewf project with pyewf-compatible APIs.",
   "type": "module",
   "main": "./dist/index.js",
   "exports": {
