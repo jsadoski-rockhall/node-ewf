@@ -1,0 +1,13 @@
+.DS_Store
+*.tgz
+
+.tooling/
+node_modules/
+build/
+
+references/libewf/.git/
+references/libewf/**/.deps/
+references/libewf/**/.libs/
+references/libewf/autom4te.cache/
+references/libewf/config.log
+references/libewf/config.status
