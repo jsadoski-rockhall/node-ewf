@@ -1,0 +1,25 @@
+{
+  "name": "@node-ewf/darwin-x64",
+  "version": "0.1.0",
+  "description": "Prebuilt macOS x64 native addon for node-ewf.",
+  "main": "./ewf.node",
+  "exports": {
+    ".": "./ewf.node"
+  },
+  "files": [
+    "LICENSE.libewf",
+    "LICENSE.libewf.LESSER",
+    "NOTICE.md",
+    "README.md",
+    "ewf.node"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -4,5 +4,11 @@
     "correctness": "error",
     "suspicious": "error"
   },
-  "ignorePatterns": ["build/**", "dist/**", "references/**", "vendor/**"]
+  "ignorePatterns": [
+    "build/**",
+    "dist/**",
+    "packages/node-ewf/dist/**",
+    "references/**",
+    "vendor/**"
+  ]
 }

@@ -6,15 +6,14 @@ import { tmpdir } from "node:os";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(scriptDir, "..");
-const packResult = spawn("npm", ["pack", "--json"], projectRoot, true);
-const packInfo = JSON.parse(packResult.stdout.trim());
-const tarballName = packInfo[0]?.filename;
-
-if (!tarballName) {
-  throw new Error("Unable to determine tarball name from npm pack output.");
-}
-
-const tarballPath = join(projectRoot, tarballName);
+const mainPackageDir = join(projectRoot, "packages", "node-ewf");
+const platformPackageDir = join(
+  projectRoot,
+  "packages",
+  "@node-ewf",
+  `${process.platform}-${process.arch}`,
+);
+const tarballs = [packTarball(mainPackageDir), packTarball(platformPackageDir)];
 const smokeDir = mkdtempSync(join(tmpdir(), "node-ewf-pack-smoke-"));
 
 try {
@@ -22,7 +21,7 @@ try {
     join(smokeDir, "package.json"),
     JSON.stringify({ name: "node-ewf-pack-smoke", private: true, type: "module" }, null, 2),
   );
-  spawn("npm", ["install", tarballPath], smokeDir);
+  spawn("npm", ["install", ...tarballs], smokeDir);
   const importCheck = spawn(
     process.execPath,
     [
@@ -38,7 +37,21 @@ try {
   }
 } finally {
   rmSync(smokeDir, { force: true, recursive: true });
-  rmSync(tarballPath, { force: true });
+  for (const tarballPath of tarballs) {
+    rmSync(tarballPath, { force: true });
+  }
+}
+
+function packTarball(cwd) {
+  const packResult = spawn("npm", ["pack", "--json"], cwd, true);
+  const packInfo = JSON.parse(packResult.stdout.trim());
+  const tarballName = packInfo[0]?.filename;
+
+  if (!tarballName) {
+    throw new Error(`Unable to determine tarball name from npm pack output in ${cwd}.`);
+  }
+
+  return join(cwd, tarballName);
 }
 
 function spawn(command, args, cwd, capture = false) {

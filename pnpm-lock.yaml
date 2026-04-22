@@ -7,17 +7,16 @@ settings:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.8.1
+        version: 24.12.2
       node-addon-api:
         specifier: ^8.3.1
         version: 8.7.0
       node-gyp:
         specifier: ^11.4.2
         version: 11.5.0
-    devDependencies:
-      '@types/node':
-        specifier: ^24.8.1
-        version: 24.12.2
       oxfmt:
         specifier: ^0.18.0
         version: 0.18.0
@@ -33,6 +32,16 @@ importers:
       vitest:
         specifier: ^3.2.4
         version: 3.2.4(@types/node@24.12.2)
+
+  packages/@node-ewf/darwin-arm64: {}
+
+  packages/@node-ewf/darwin-x64: {}
+
+  packages/@node-ewf/linux-arm64: {}
+
+  packages/@node-ewf/linux-x64: {}
+
+  packages/node-ewf: {}
 
 packages:
 

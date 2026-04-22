@@ -1,46 +1,30 @@
 {
-  "name": "node-ewf",
-  "version": "0.1.0",
-  "description": "Node.js bindings for the upstream libyal/libewf project with pyewf-compatible APIs.",
+  "name": "node-ewf-workspace",
+  "private": true,
+  "description": "Workspace and release tooling for the node-ewf packages.",
   "type": "module",
-  "main": "./dist/index.js",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
-  },
-  "types": "./dist/index.d.ts",
-  "files": [
-    "README.md",
-    "binding.gyp",
-    "build",
-    "dist",
-    "native",
-    "references/libewf",
-    "scripts",
-    "vendor"
-  ],
   "scripts": {
-    "install": "node ./scripts/install.mjs",
-    "build": "pnpm run build:libewf && pnpm run build:native && pnpm run build:js && pnpm run build:types",
+    "build": "pnpm run build:libewf && pnpm run build:native && pnpm run build:js && pnpm run build:types && pnpm run build:packages",
     "build:js": "rolldown -c",
     "build:libewf": "node ./scripts/build-libewf.mjs",
     "build:native": "node ./node_modules/node-gyp/bin/node-gyp.js rebuild",
+    "build:packages": "node ./scripts/prepare-packages.mjs",
     "build:types": "tsc -p tsconfig.build.json",
-    "format": "oxfmt src test scripts package.json rolldown.config.ts tsconfig.json tsconfig.build.json vitest.config.ts .oxlintrc.json",
-    "format:check": "oxfmt --check src test scripts package.json rolldown.config.ts tsconfig.json tsconfig.build.json vitest.config.ts .oxlintrc.json",
-    "lint": "oxlint src test scripts rolldown.config.ts vitest.config.ts",
+    "electron:smoke": "node ./scripts/electron-smoke.mjs",
+    "format": "oxfmt src test scripts packages package.json rolldown.config.ts tsconfig.json tsconfig.build.json vitest.config.ts .oxlintrc.json",
+    "format:check": "oxfmt --check src test scripts packages package.json rolldown.config.ts tsconfig.json tsconfig.build.json vitest.config.ts .oxlintrc.json",
+    "install": "node -e \"\"",
+    "lint": "oxlint src test scripts rolldown.config.ts vitest.config.ts --ignore-pattern packages/node-ewf/dist/**",
     "pack:smoke": "node ./scripts/pack-smoke.mjs",
+    "publish:packages": "node ./scripts/publish-packages.mjs",
     "test": "vitest run",
-    "verify": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build"
-  },
-  "dependencies": {
-    "node-addon-api": "^8.3.1",
-    "node-gyp": "^11.4.2"
+    "verify": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run verify:packages",
+    "verify:packages": "node ./scripts/verify-packages.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.8.1",
+    "node-addon-api": "^8.3.1",
+    "node-gyp": "^11.4.2",
     "oxfmt": "^0.18.0",
     "oxlint": "^1.16.0",
     "rolldown": "^1.0.0-beta.41",

@@ -1,0 +1,33 @@
+{
+  "name": "node-ewf",
+  "version": "0.1.0",
+  "description": "Node.js bindings for the upstream libyal/libewf project with pyewf-compatible APIs.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "LICENSE.libewf",
+    "LICENSE.libewf.LESSER",
+    "NOTICE.md",
+    "README.md",
+    "dist"
+  ],
+  "optionalDependencies": {
+    "@node-ewf/darwin-arm64": "0.1.0",
+    "@node-ewf/darwin-x64": "0.1.0",
+    "@node-ewf/linux-arm64": "0.1.0",
+    "@node-ewf/linux-x64": "0.1.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

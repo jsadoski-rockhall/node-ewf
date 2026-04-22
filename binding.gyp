@@ -1,7 +1,7 @@
 {
   "targets": [
     {
-      "target_name": "node_ewf",
+      "target_name": "ewf",
       "sources": [
         "native/ewf.cc"
       ],
@@ -15,6 +15,9 @@
       "defines": [
         "NAPI_CPP_EXCEPTIONS"
       ],
+      "libraries": [
+        "<!@(node ./scripts/libewf-link-flags.mjs)"
+      ],
       "cflags_cc": [
         "-std=c++20"
       ],
@@ -22,28 +25,15 @@
         [
           "OS=='mac'",
           {
-            "libraries": [
-              "<(module_root_dir)/vendor/lib/libewf.dylib"
-            ],
             "xcode_settings": {
               "CLANG_CXX_LANGUAGE_STANDARD": "c++20",
-              "GCC_ENABLE_CPP_EXCEPTIONS": "YES",
-              "OTHER_LDFLAGS": [
-                "-Wl,-rpath,@loader_path/../../vendor/lib"
-              ]
+              "GCC_ENABLE_CPP_EXCEPTIONS": "YES"
             }
           }
         ],
         [
           "OS=='linux'",
-          {
-            "libraries": [
-              "<(module_root_dir)/vendor/lib/libewf.so"
-            ],
-            "ldflags": [
-              "-Wl,-rpath,$$ORIGIN/../../vendor/lib"
-            ]
-          }
+          {}
         ]
       ]
     }

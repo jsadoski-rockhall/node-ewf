@@ -1,0 +1,25 @@
+{
+  "name": "@node-ewf/linux-arm64",
+  "version": "0.1.0",
+  "description": "Prebuilt Linux arm64 native addon for node-ewf.",
+  "main": "./ewf.node",
+  "exports": {
+    ".": "./ewf.node"
+  },
+  "files": [
+    "LICENSE.libewf",
+    "LICENSE.libewf.LESSER",
+    "NOTICE.md",
+    "README.md",
+    "ewf.node"
+  ],
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

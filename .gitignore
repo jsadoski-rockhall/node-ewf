@@ -4,6 +4,8 @@
 .tooling/
 node_modules/
 build/
+packages/node-ewf/dist/
+packages/@node-ewf/*/ewf.node
 
 references/libewf/.git/
 references/libewf/**/.deps/
